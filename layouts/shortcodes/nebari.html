@@ -1,0 +1,6 @@
+{{- $comp := .Get "component" -}}
+{{- $variant := .Get "variant" -}}
+{{- $label := .Get "label" -}}
+{{- $props := dict -}}
+{{- with $variant }}{{ $props = dict "variant" . }}{{ end -}}
+<span data-nebari="{{ $comp }}" data-props="{{ jsonify $props }}" data-label="{{ $label }}" class="inline-block align-middle"></span>

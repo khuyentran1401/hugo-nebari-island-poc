@@ -1,0 +1,6 @@
+baseURL = "https://khuyentran1401.github.io/hugo-nebari-island-poc/"
+languageCode = "en-us"
+title = "Hugo island-in-markdown test"
+disableKinds = ["taxonomy","term","RSS","sitemap","404"]
+[markup.goldmark.renderer]
+  unsafe = true

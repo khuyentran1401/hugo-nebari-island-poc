@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ .Site.Title }}</title>
+  {{ $css := resources.Get "css/main.css" | css.TailwindCSS (dict "minify" false) }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" />
+</head>
+<body>
+  <main class="mx-auto max-w-2xl px-6 py-12 prose">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ $js := resources.Get "js/islands.tsx" | js.Build (dict "format" "esm" "target" "es2020") }}
+  <script type="module" src="{{ $js.RelPermalink }}"></script>
+</body>
+</html>
